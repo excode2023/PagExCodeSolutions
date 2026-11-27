@@ -5,11 +5,9 @@
     --form-blue-dark: #075db8;
     --form-line: #d8e4f1;
     width: 100%;
-    padding: clamp(3rem, 7vw, 5.5rem) 1.25rem;
+    padding: 0;
     color: var(--form-ink);
-    background:
-        radial-gradient(circle at 8% 10%, rgb(8 120 232 / 7%), transparent 25rem),
-        #f5f8fc;
+    background: #ffffff;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -19,7 +17,7 @@
 }
 
 .review-form-container {
-    width: min(100%, 48rem);
+    width: 100%;
     margin-inline: auto;
 }
 
@@ -28,17 +26,13 @@
     grid-template-columns: minmax(0, 1fr);
     overflow: hidden;
     background: #ffffff;
-    border: 1px solid #e1e9f2;
-    border-radius: 1.5rem;
-    box-shadow: 0 1.25rem 3rem rgb(16 35 63 / 9%);
-    transform-style: preserve-3d;
-    transition: border-color 260ms ease, box-shadow 260ms ease, transform 260ms ease;
+    border: 0;
+    border-radius: 1.3rem;
+    box-shadow: none;
 }
 
 .review-form-card:hover {
-    border-color: #c8dced;
-    box-shadow: 0 1.6rem 3.5rem rgb(16 35 63 / 15%);
-    transform: translateY(-5px) rotateX(0.5deg);
+    box-shadow: none;
 }
 
 /* Panel de contexto: texto breve y contraste tranquilo. */
@@ -47,8 +41,12 @@
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 1.5rem;
-    padding: clamp(1.5rem, 4vw, 2.35rem) clamp(1.5rem, 5vw, 3rem);
-    background: linear-gradient(145deg, #edf6ff 0%, #f7fbff 100%);
+    padding: clamp(1.5rem, 4vw, 2.15rem) clamp(1.5rem, 5vw, 3rem);
+    padding-right: clamp(4.25rem, 7vw, 5rem);
+    background:
+        radial-gradient(circle at 88% 10%, rgb(53 168 255 / 18%), transparent 16rem),
+        linear-gradient(145deg, #e6f3ff 0%, #f7fbff 100%);
+    border-top: 3px solid #35a8ff;
     border-bottom: 1px solid #e1edf8;
 }
 
@@ -656,7 +654,7 @@
 
 @media (max-width: 600px) {
     .review-form-section {
-        padding: 2.5rem 1rem;
+        padding: 0;
     }
 
     .review-form-card {
@@ -668,6 +666,7 @@
         justify-items: center;
         gap: 1rem;
         padding: 1.6rem 1.25rem;
+        padding-right: 3.75rem;
         text-align: center;
     }
 

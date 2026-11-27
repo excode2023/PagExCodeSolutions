@@ -1,4 +1,4 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 
 @* Servicios visuales *@
 <MudThemeProvider Theme="@ExCodeTheme.Default" />
@@ -22,6 +22,9 @@
     </MudMainContent>
 
 </MudLayout>
+
+@* Consentimiento opcional para futuras mediciones de Google Analytics *@
+<CookieConsent />
 
 @* Mensaje de error *@
 <div id="blazor-error-ui"

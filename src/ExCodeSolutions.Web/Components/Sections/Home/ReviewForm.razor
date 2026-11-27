@@ -243,7 +243,7 @@
 @code {
     // Estado visual temporal. En el siguiente paso debe venir del usuario autenticado
     // por ASP.NET Core Identity; nunca debe cambiarse a true desde un botón del cliente.
-    private bool _isAuthenticated;
+    private bool _isAuthenticated = false;
 
     private AuthView _authView = AuthView.Login;
     private string? _authStatus;

@@ -1,3 +1,5 @@
+@using Microsoft.AspNetCore.Components.Web
+
 @* FUTURO BACKEND:
    Cuando exista el servicio de reseñas, se inyectará aquí.
    Ejemplo: @inject IReviewService ReviewService
@@ -142,15 +144,90 @@
             Las reseñas reales se publicarán únicamente después de ser revisadas.
         </p>
 
+        <div class="reviews-cta">
+            <div class="reviews-cta-copy">
+                <span>¿Trabajaste con nosotros?</span>
+                <p>Comparte tu experiencia y ayúdanos a seguir mejorando.</p>
+            </div>
+
+            <button type="button"
+                    class="reviews-cta-button"
+                    @onclick="OpenReviewModal">
+                <MudIcon Icon="@Icons.Material.Filled.RateReview"
+                         aria-hidden="true" />
+                <span>Compartir mi experiencia</span>
+            </button>
+        </div>
+
     </MudContainer>
 </section>
 
+@if (_isReviewModalOpen)
+{
+    <div class="review-modal-overlay"
+         role="presentation"
+         @onclick="CloseReviewModal"
+         @onkeydown="HandleReviewModalKeyDown">
+
+        <div class="review-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="review-form-title"
+             @onclick:stopPropagation="true">
+
+            <button type="button"
+                    class="review-modal-close"
+                    aria-label="Cerrar formulario de reseña"
+                    title="Cerrar"
+                    @ref="_reviewModalCloseButton"
+                    @onclick="CloseReviewModal">
+                <MudIcon Icon="@Icons.Material.Filled.Close"
+                         aria-hidden="true" />
+            </button>
+
+            <ReviewForm />
+        </div>
+
+    </div>
+}
+
 @code {
     private IReadOnlyList<ReviewCardModel> _reviews = Array.Empty<ReviewCardModel>();
+    private bool _isReviewModalOpen;
+    private bool _focusReviewModal;
+    private ElementReference _reviewModalCloseButton;
 
     protected override async Task OnInitializedAsync()
     {
         await LoadReviewsAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusReviewModal)
+        {
+            _focusReviewModal = false;
+            await _reviewModalCloseButton.FocusAsync();
+        }
+    }
+
+    private void OpenReviewModal()
+    {
+        _isReviewModalOpen = true;
+        _focusReviewModal = true;
+    }
+
+    private void CloseReviewModal()
+    {
+        _isReviewModalOpen = false;
+    }
+
+    private void HandleReviewModalKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape")
+        {
+            CloseReviewModal();
+        }
     }
 
     private async Task LoadReviewsAsync()

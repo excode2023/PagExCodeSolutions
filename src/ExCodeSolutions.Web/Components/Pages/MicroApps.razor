@@ -1,7 +1,29 @@
+
 @page "/micro-apps"
+
 @using ExCodeSolutions.Web.Components.Sections
 @using ExCodeSolutions.Web.Models.Marketing
 
-<PageTitle>Micro apps para tener más control | Ex-code Solutions</PageTitle>
+@* ============================================
+   SEO: TÍTULO DE LA PÁGINA MICROAPPS
+   ============================================ *@
 
-<SolutionsCatalogSection SelectedCategory="SolutionCategory.MicroApps" />
+<PageTitle>MicroApps para Negocios y Automatización | Ex-code Solutions</PageTitle>
+
+<HeadContent>
+
+    @* ========================================
+       SEO: DESCRIPCIÓN PARA GOOGLE
+       ======================================== *@
+
+    <meta name="description"
+          content="Descubre MicroApps para autónomos, empresas y particulares. Soluciones digitales para crear presupuestos, gestionar reservas, controlar inventarios y automatizar tareas." />
+
+</HeadContent>
+
+@* ============================================
+   CATÁLOGO DE MICROAPPS
+   ============================================ *@
+
+<SolutionsCatalogSection
+    SelectedCategory="SolutionCategory.MicroApps" />

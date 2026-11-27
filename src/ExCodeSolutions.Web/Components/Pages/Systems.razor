@@ -3,14 +3,17 @@
 @using ExCodeSolutions.Web.Components.Sections
 @using ExCodeSolutions.Web.Models.Marketing
 
-<PageTitle>
-    Sistemas completos | Ex-code Solutions
-</PageTitle>
+@* SEO: Título específico para sistemas empresariales *@
+<PageTitle>Desarrollo de Software Empresarial a Medida | Ex-code Solutions</PageTitle>
 
 <HeadContent>
+
+    @* SEO: Descripción orientada a clientes empresariales *@
     <meta name="description"
-          content="Sistemas empresariales a medida para centralizar procesos, usuarios e información." />
+          content="Desarrollamos software empresarial a medida, aplicaciones de gestión y sistemas completos para centralizar información, automatizar procesos y mejorar tu negocio." />
+
 </HeadContent>
 
+@* Catálogo de sistemas empresariales completos *@
 <SolutionsCatalogSection
     SelectedCategory="SolutionCategory.CompleteSystem" />

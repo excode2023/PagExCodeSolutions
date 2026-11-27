@@ -1,16 +1,29 @@
-﻿@page "/soluciones-ia"
+﻿
+@page "/soluciones-ia"
 
 @using ExCodeSolutions.Web.Components.Sections
 @using ExCodeSolutions.Web.Models.Marketing
 
-<PageTitle>
-    Soluciones con inteligencia artificial | Ex-code Solutions
-</PageTitle>
+@* ============================================
+   SEO: TÍTULO DE LA PÁGINA
+   ============================================ *@
+
+<PageTitle>Agentes de IA y Automatización Empresarial | Ex-code Solutions</PageTitle>
 
 <HeadContent>
+
+    @* ========================================
+       SEO: DESCRIPCIÓN PARA GOOGLE
+       ======================================== *@
+
     <meta name="description"
-          content="Soluciones de inteligencia artificial y automatización aplicadas a necesidades empresariales reales." />
+          content="Explora soluciones con inteligencia artificial para empresas: agentes de IA, chatbots, asistentes virtuales y automatización inteligente de procesos." />
+
 </HeadContent>
+
+@* ============================================
+   CATÁLOGO DE SOLUCIONES CON IA
+   ============================================ *@
 
 <SolutionsCatalogSection
     SelectedCategory="SolutionCategory.ArtificialIntelligence" />

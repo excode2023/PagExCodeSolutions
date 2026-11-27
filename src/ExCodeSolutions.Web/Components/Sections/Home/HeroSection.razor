@@ -53,13 +53,11 @@
                      Typo="Typo.body1"
                      Class="hero-description">
 
-                En Ex-code Solutions desarrollamos páginas web,
-                aplicaciones empresariales y MicroApps para
-                resolver problemas concretos.
-
-                Automatizamos procesos e integramos
-                inteligencia artificial cuando aporta
-                valor a tu negocio.
+                En Ex-code Solutions creamos páginas web, aplicaciones
+                empresariales y MicroApps para autónomos y empresas.
+                Desarrollamos software a medida para resolver problemas
+                concretos, automatizar procesos y valorar soluciones
+                con inteligencia artificial cuando aportan valor.
 
             </MudText>
 
@@ -97,51 +95,38 @@
 
         </div>
 
-        @* =====================================
-           TARJETAS DECORATIVAS
-           ===================================== *@
+        @* Carrusel horizontal de servicios, ubicado debajo de la imagen principal. *@
+        <div class="hero-services-carousel"
+             role="region"
+             aria-label="Servicios de Ex-code Solutions"
+             tabindex="0">
 
-        <div class="hero-cards"
-             aria-hidden="true">
+            <div class="hero-services-track">
 
-            <div class="floating-card card-ia">
+                @* Grupo principal: este contenido sí es leído por tecnologías de asistencia. *@
+                <ul class="hero-services-group">
+                    @foreach (var service in Services)
+                    {
+                        <li class="hero-service-card">
+                            <MudIcon Icon="@service.Icon"
+                                     aria-hidden="true" />
+                            <span>@service.Label</span>
+                        </li>
+                    }
+                </ul>
 
-                @* Este contenedor podrá recibir una imagen o un video. *@
-                <div class="floating-card-media">
-                    <MudIcon Icon="@Icons.Material.Filled.Psychology" />
-                </div>
-
-                <span>IA</span>
-
-            </div>
-
-            <div class="floating-card card-chatbot">
-
-                <div class="floating-card-media">
-                    <MudIcon Icon="@Icons.Material.Filled.Chat" />
-                </div>
-
-                <span>Chatbot WhatsApp</span>
-
-            </div>
-
-            <div class="floating-card card-citas">
-
-                <div class="floating-card-media">
-                    <MudIcon Icon="@Icons.Material.Filled.CalendarMonth" />
-                </div>
-
-                <span>Citas</span>
-
-            </div>
-
-            <div class="floating-card card-logistica">
-
-                <div class="floating-card-media">
-                    <MudIcon Icon="@Icons.Material.Filled.LocalShipping" />
-                </div>
-
-                <span>Logística</span>
+                @* Copia visual necesaria para que el movimiento sea continuo y sin saltos. *@
+                <ul class="hero-services-group"
+                    aria-hidden="true">
+                    @foreach (var service in Services)
+                    {
+                        <li class="hero-service-card">
+                            <MudIcon Icon="@service.Icon"
+                                     aria-hidden="true" />
+                            <span>@service.Label</span>
+                        </li>
+                    }
+                </ul>
 
             </div>
 
@@ -150,3 +135,19 @@
     </MudContainer>
 
 </section>
+
+@code {
+    // Una sola fuente de datos evita repetir manualmente los servicios del carrusel.
+    private static readonly HeroService[] Services =
+    [
+        new("Inteligencia artificial", Icons.Material.Filled.Psychology),
+        new("Chatbot WhatsApp", Icons.Material.Filled.Chat),
+        new("Gestión de citas", Icons.Material.Filled.CalendarMonth),
+        new("Logística", Icons.Material.Filled.LocalShipping),
+        new("Inventario", Icons.Material.Filled.Inventory2),
+        new("Restaurantes", Icons.Material.Filled.Restaurant),
+        new("Tiendas", Icons.Material.Filled.Storefront)
+    ];
+
+    private sealed record HeroService(string Label, string Icon);
+}

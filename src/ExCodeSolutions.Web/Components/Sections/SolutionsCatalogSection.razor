@@ -10,7 +10,7 @@
             <MudText Typo="Typo.overline"
                      Color="Color.Primary"
                      Class="catalog-eyebrow">
-                SOLUCIONES PARA TU EMPRESA
+                SOFTWARE, AUTOMATIZACIÓN Y SOLUCIONES DIGITALES
             </MudText>
 
             <h1 id="solutions-catalog-title"
@@ -79,8 +79,7 @@
                 </h2>
 
                 <p class="empty-state-description">
-                    Todavía no hay micro apps publicadas. Solo mostraremos aquí
-                    aplicaciones que tengan un estado real y verificable.
+                    @EmptyCategoryDescription
                 </p>
 
                 <MudButton Href="/#contact"
@@ -115,16 +114,16 @@
     private string CategoryTitle => SelectedCategory switch
     {
         SolutionCategory.PointProblem =>
-            "Resuelve una necesidad concreta",
+            "Automatización de procesos y soluciones puntuales",
 
         SolutionCategory.CompleteSystem =>
-            "Construye una solución conectada",
+            "Desarrollo de software empresarial a medida",
 
         SolutionCategory.ArtificialIntelligence =>
-            "Explora oportunidades con inteligencia artificial",
+            "Soluciones con inteligencia artificial y agentes de IA",
 
         SolutionCategory.MicroApps =>
-            "Micro apps para tener más control",
+            "MicroApps para gestionar y automatizar tareas",
 
         _ => "Soluciones para tu empresa"
     };
@@ -132,18 +131,37 @@
     private string CategoryDescription => SelectedCategory switch
     {
         SolutionCategory.PointProblem =>
-            "Mejora un proceso específico sin reemplazar toda tu operación.",
+            "Automatiza tareas repetitivas, conecta herramientas y resuelve problemas concretos mediante soluciones de software que se adaptan a los procesos de tu empresa.",
 
         SolutionCategory.CompleteSystem =>
-            "Organiza procesos, usuarios e información en una plataforma a medida.",
+            "Desarrollamos aplicaciones web y software empresarial a medida para centralizar información, gestionar usuarios y organizar los procesos de tu actividad.",
 
         SolutionCategory.ArtificialIntelligence =>
-            "Aplica IA cuando pueda producir un beneficio empresarial real y medible.",
+            "Explora aplicaciones de agentes de IA, chatbots y automatización inteligente para mejorar la atención, responder consultas y apoyar procesos de negocio.",
 
         SolutionCategory.MicroApps =>
-            "Herramientas sencillas para controlar tareas concretas de tu negocio o vida diaria.",
+            "Descubre MicroApps para elaborar presupuestos, controlar inventarios, gestionar reservas y organizar tareas de profesionales, negocios o particulares.",
 
         _ => string.Empty
+    };
+
+    // Mensaje específico cuando aún no existen elementos en la categoría.
+    // No presentamos proyectos como publicados si el catálogo está vacío.
+    private string EmptyCategoryDescription => SelectedCategory switch
+    {
+        SolutionCategory.PointProblem =>
+            "Todavía no hay soluciones puntuales publicadas en esta categoría.",
+
+        SolutionCategory.CompleteSystem =>
+            "Todavía no hay sistemas completos publicados en esta categoría.",
+
+        SolutionCategory.ArtificialIntelligence =>
+            "Todavía no hay soluciones con IA publicadas en esta categoría.",
+
+        SolutionCategory.MicroApps =>
+            "Todavía no hay MicroApps publicadas en esta categoría.",
+
+        _ => "Todavía no hay soluciones publicadas en esta categoría."
     };
 
     private Task SelectSolutionAsync(SolutionItem solution)

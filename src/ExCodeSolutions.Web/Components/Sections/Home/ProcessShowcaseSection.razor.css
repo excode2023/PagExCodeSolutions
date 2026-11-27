@@ -2,21 +2,28 @@
     --process-primary: #07152d;
     --process-secondary: #586985;
     --process-accent: #087ee6;
-    --process-border: #dce5ef;
+    --process-accent-light: #35a8ff;
+    --process-border: rgb(8 126 230 / 28%);
     width: 100%;
-    padding: clamp(4rem, 7vw, 6rem) 0;
-    background: radial-gradient(circle at 10% 10%, rgba(8, 126, 230, 0.045), transparent 30%), #ffffff;
+    padding: clamp(3.75rem, 6vw, 5.5rem) 0;
+    background:
+        radial-gradient(circle at 50% 0%, rgb(8 126 230 / 8%), transparent 34rem),
+        linear-gradient(180deg, #ffffff 0%, #f5f9fe 100%);
 }
 
 .process-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(22rem, 0.8fr);
-    gap: clamp(2.5rem, 5vw, 5rem);
-    align-items: start;
+    width: min(100%, 92rem);
+    margin-inline: auto;
+}
+
+.process-content {
+    width: 100%;
 }
 
 .process-heading {
-    max-width: 42rem;
+    max-width: 52rem;
+    margin-inline: auto;
+    text-align: center;
 }
 
 .section-eyebrow {
@@ -27,8 +34,7 @@
     letter-spacing: 0.14em;
 }
 
-.section-title,
-.featured-title {
+.section-title {
     margin: 0.65rem 0 0;
     color: var(--process-primary);
     font-size: clamp(2rem, 4vw, 3rem);
@@ -43,7 +49,7 @@
 
 .section-description {
     max-width: 38rem;
-    margin: 1rem 0 0;
+    margin: 1rem auto 0;
     color: var(--process-secondary);
     font-size: 1.05rem;
     line-height: 1.7;
@@ -52,25 +58,24 @@
 .process-steps {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 2.5rem 0 0;
+    gap: clamp(0.85rem, 1.5vw, 1.25rem);
+    margin: clamp(2.25rem, 4vw, 3rem) 0 0;
     padding: 0.5rem 0;
     list-style: none;
-    perspective: 1000px;
 }
 
 .process-step {
     position: relative;
-    min-height: 11rem;
-    padding: 1.1rem 0.8rem 1rem;
+    min-height: 11.5rem;
+    padding: 1.35rem 1rem 1.2rem;
     overflow: visible;
-    border: 1px solid rgba(220, 229, 239, 0.95);
+    border: 1px solid var(--process-border);
+    border-top: 3px solid var(--process-accent);
     border-radius: 1.1rem;
     background: linear-gradient(155deg, #ffffff 15%, #f6faff 100%);
-    box-shadow: 0 8px 20px rgba(7, 21, 45, 0.07),
-                0 2px 5px rgba(7, 21, 45, 0.035);
+    box-shadow: 0 12px 28px rgb(7 21 45 / 8%),
+                inset 0 1px 0 rgb(255 255 255 / 85%);
     text-align: center;
-    transform-style: preserve-3d;
     transition: transform 280ms cubic-bezier(0.2, 0.75, 0.25, 1),
                 box-shadow 280ms ease,
                 border-color 280ms ease;
@@ -78,10 +83,10 @@
 
 .process-step:hover {
     z-index: 1;
-    border-color: rgba(8, 126, 230, 0.35);
-    box-shadow: 0 18px 30px rgba(7, 21, 45, 0.13),
-                0 5px 12px rgba(8, 126, 230, 0.08);
-    transform: translateY(-7px) rotateX(3deg) rotateY(-2deg);
+    border-color: rgb(53 168 255 / 70%);
+    box-shadow: 0 22px 42px rgb(7 21 45 / 14%),
+                0 8px 20px rgb(8 126 230 / 12%);
+    transform: translateY(-8px);
 }
 
 .process-step:not(:last-child)::after {
@@ -103,12 +108,11 @@
     align-items: center;
     justify-content: center;
     border: 1px solid rgba(8, 126, 230, 0.1);
-    border-radius: 50%;
+    border-radius: 1rem;
     color: #ffffff;
     background: linear-gradient(145deg, #1696ff, #0871d7);
     box-shadow: 0 7px 14px rgba(8, 126, 230, 0.25),
                 inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    transform: translateZ(18px);
     transition: transform 280ms ease, box-shadow 280ms ease;
 }
 
@@ -119,7 +123,7 @@
 .process-step:hover .step-icon {
     box-shadow: 0 10px 20px rgba(8, 126, 230, 0.34),
                 inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    transform: translateZ(28px) scale(1.08) rotate(-5deg);
+    transform: scale(1.08) rotate(-4deg);
 }
 
 .process-step h3 {
@@ -128,7 +132,6 @@
     font-size: 1rem;
     font-weight: 800;
     line-height: 1.35;
-    transform: translateZ(10px);
 }
 
 .process-step p {
@@ -136,80 +139,6 @@
     color: var(--process-secondary);
     font-size: 0.9rem;
     line-height: 1.5;
-    transform: translateZ(6px);
-}
-
-.featured-title {
-    font-size: clamp(1.7rem, 3vw, 2.2rem);
-}
-
-.project-card {
-    margin-top: 1.5rem;
-    overflow: hidden;
-    border: 1px solid var(--process-border);
-    border-radius: 1.25rem;
-    background: #ffffff;
-    box-shadow: 0 16px 40px rgba(7, 21, 45, 0.1);
-    transition: transform 280ms ease, box-shadow 280ms ease;
-}
-
-.project-card:hover {
-    box-shadow: 0 22px 44px rgba(7, 21, 45, 0.15);
-    transform: translateY(-5px) perspective(1000px) rotateX(1deg);
-}
-
-.project-preview {
-    min-height: 13rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    color: #087ee6;
-    background: radial-gradient(circle at 80% 15%, rgba(8, 126, 230, 0.2), transparent 45%),
-                linear-gradient(135deg, #f0f7ff, #e7f2ff);
-}
-
-.project-preview ::deep .project-preview-icon {
-    font-size: 4rem;
-    filter: drop-shadow(0 6px 8px rgba(8, 126, 230, 0.18));
-    transition: transform 350ms ease;
-}
-
-.project-card:hover .project-preview ::deep .project-preview-icon {
-    transform: translateY(-4px) rotate(-4deg) scale(1.06);
-}
-
-.project-content {
-    padding: 1.5rem;
-}
-
-.project-status {
-    display: inline-flex;
-    padding: 0.35rem 0.75rem;
-    border-radius: 999px;
-    color: #7048b8;
-    background: #efe8ff;
-    font-size: 0.78rem;
-    font-weight: 800;
-}
-
-.project-content h3 {
-    margin: 0.9rem 0 0;
-    color: var(--process-primary);
-    font-size: 1.35rem;
-}
-
-.project-content p {
-    margin: 0.65rem 0 1.25rem;
-    color: var(--process-secondary);
-    line-height: 1.6;
-}
-
-.project-content ::deep .project-button {
-    width: 100%;
-    border-radius: 0.75rem;
-    text-transform: none;
 }
 
 @keyframes arrow-nudge {
@@ -219,10 +148,6 @@
 
 /* Tablet: los pasos forman dos filas de dos tarjetas. */
 @media (max-width: 959.98px) {
-    .process-layout {
-        grid-template-columns: 1fr;
-    }
-
     .process-steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -250,8 +175,7 @@
 }
 
 @media (hover: none) {
-    .process-step:hover,
-    .project-card:hover {
+    .process-step:hover {
         transform: none;
     }
 }
